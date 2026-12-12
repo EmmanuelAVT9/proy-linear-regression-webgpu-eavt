@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGPU WGSL vs TensorFlow.js — Regresión Lineal Vectorizada</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgpu/dist/tf-backend-webgpu.min.js"></script>
+  <style>
+    :root {
+      --deep-twilight: #03045E;
+      --french-blue: #023E8A;
+      --bright-teal: #0077B6;
+      --blue-green: #0096C7;
+      --turquoise-surf: #00B4D8;
+      --sky-aqua: #48CAE4;
+      --frosted-blue: #90E0EF;
+      --light-cyan: #CAF0F8;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--light-cyan);
+      color: var(--deep-twilight);
+      margin: 0;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid var(--frosted-blue);
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: 0 8px 24px rgba(3, 4, 94, 0.08);
+    }
+    h1 { margin-top: 0; color: var(--deep-twilight); }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+    label { display: flex; flex-direction: column; font-size: 0.9rem; font-weight: 600; color: var(--french-blue); }
+    input {
+      margin-top: 0.35rem;
+      padding: 0.55rem;
+      border: 1px solid var(--sky-aqua);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .actions { display: flex; gap: 0.8rem; margin-bottom: 1.2rem; }
+    button {
+      background: var(--bright-teal);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: var(--french-blue); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    pre {
+      background: var(--deep-twilight);
+      color: var(--frosted-blue);
+      padding: 1rem;
+      border-radius: 8px;
+      min-height: 260px;
+      max-height: 440px;
+      overflow: auto;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Regresión Lineal Vectorizada: WebGPU (WGSL) vs TensorFlow.js</h1>
+    <p>Benchmarking nativo GPGPU en el navegador con memoria compartida (<code>workgroup</code>) y precisión <code>fp32</code>.</p>
+
+    <div class="controls">
+      <label>
+        Escalas N (separadas por coma)
+        <input id="scalesInput" type="text" value="1000, 10000, 100000" />
+      </label>
+      <label>
+        Características (D)
+        <input id="featuresInput" type="number" value="50" min="2" max="200" />
+      </label>
+      <label>
+        Épocas (E)
+        <input id="epochsInput" type="number" value="100" min="10" max="1000" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="runBtn">Ejecutar Benchmark WebGPU vs TF.js</button>
+      <button id="exportBtn" disabled>Exportar web_results.json</button>
+    </div>
+
+    <pre id="output">Listo para iniciar pruebas...</pre>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
