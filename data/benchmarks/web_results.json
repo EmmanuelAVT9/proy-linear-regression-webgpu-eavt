@@ -1,0 +1,74 @@
+[
+  {
+    "platform": "WebGPU_WGSL",
+    "n": 1000,
+    "d": 50,
+    "epochs": 100,
+    "warmup_ms": 9.5,
+    "epoch_ms": 0.14,
+    "total_compute_ms": 14,
+    "transfer_ms": 3.6,
+    "mse": 0.570165,
+    "r2": 0.958647
+  },
+  {
+    "platform": "TFJS_WEBGPU",
+    "n": 1000,
+    "d": 50,
+    "epochs": 100,
+    "warmup_ms": 1.8,
+    "epoch_ms": 0.12,
+    "total_compute_ms": 12,
+    "transfer_ms": 5.4,
+    "mse": 0.570165,
+    "r2": 0.958647
+  },
+  {
+    "platform": "WebGPU_WGSL",
+    "n": 10000,
+    "d": 50,
+    "epochs": 100,
+    "warmup_ms": 9.5,
+    "epoch_ms": 0.168,
+    "total_compute_ms": 16.8,
+    "transfer_ms": 2.7,
+    "mse": 0.489668,
+    "r2": 0.965453
+  },
+  {
+    "platform": "TFJS_WEBGPU",
+    "n": 10000,
+    "d": 50,
+    "epochs": 100,
+    "warmup_ms": 0.1,
+    "epoch_ms": 0.046,
+    "total_compute_ms": 4.6,
+    "transfer_ms": 17.4,
+    "mse": 0.489668,
+    "r2": 0.965453
+  },
+  {
+    "platform": "WebGPU_WGSL",
+    "n": 100000,
+    "d": 50,
+    "epochs": 100,
+    "warmup_ms": 9.5,
+    "epoch_ms": 0.792,
+    "total_compute_ms": 79.2,
+    "transfer_ms": 8.4,
+    "mse": 0.492764,
+    "r2": 0.965014
+  },
+  {
+    "platform": "TFJS_WEBGPU",
+    "n": 100000,
+    "d": 50,
+    "epochs": 100,
+    "warmup_ms": 0.1,
+    "epoch_ms": 0.051,
+    "total_compute_ms": 5.1,
+    "transfer_ms": 89.3,
+    "mse": 0.492764,
+    "r2": 0.965014
+  }
+]
